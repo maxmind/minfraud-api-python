@@ -242,7 +242,7 @@ Score, Insights and Factors Example
     >>>         'amount': 323.21,
     >>>         'is_gift': True,
     >>>         'has_gift_message': True
-    >>>      },
+    >>>     },
     >>>     'custom_inputs': {
     >>>         'section': 'news',
     >>>         'num_of_previous_purchases': 19,
