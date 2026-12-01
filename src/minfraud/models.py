@@ -535,9 +535,13 @@ class ShippingAddress(_Serializable):
     IP address could not be geolocated, the property will be ``None``."""
 
     is_high_risk: bool | None
-    """This property is ``True`` if the shipping address is high risk.
-    If the address could not be parsed or was not provided, the property is
-    ``None``."""
+    """This is ``True`` if the shipping address is associated with fraudulent
+    transactions. The minFraud web service deprecated this field. This is
+    ``None`` when the web service does not return it.
+
+    .. deprecated:: 3.5.0
+        This attribute will be removed in 4.0.0.
+    """
 
     distance_to_billing_address: int | None
     """The distance in kilometers from the
