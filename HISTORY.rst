@@ -3,6 +3,14 @@
 History
 -------
 
+3.5.0
+++++++++++++++++++
+
+* Deprecated the ``is_high_risk`` attribute of
+  ``minfraud.models.ShippingAddress``. The minFraud web service is removing
+  the ``shipping_address.is_high_risk`` field from its responses. The
+  attribute will be removed in 4.0.0.
+
 3.4.0 (2026-11-18)
 ++++++++++++++++++
 
