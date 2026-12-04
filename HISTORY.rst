@@ -19,6 +19,9 @@ History
 * Fixed the conversion of the deprecated ``credit_card.last_4_digits`` input
   to ``last_digits``. Since 2.6.0, the client sent ``last_4_digits`` unchanged
   and emitted no ``DeprecationWarning``.
+* The ``last_4_digits`` ``DeprecationWarning`` now names the line that calls
+  ``score``, ``insights``, or ``factors``. Before, it named a line in
+  ``minfraud/request.py``, so Python's default warning filter hid it.
 
 3.4.0 (2026-11-18)
 ++++++++++++++++++
