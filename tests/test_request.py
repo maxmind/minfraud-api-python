@@ -1,10 +1,15 @@
 import unittest
+import warnings
 from typing import Any, cast
 
+import pytest
+
+from minfraud.errors import InvalidRequestError
 from minfraud.request import (
     _clean_email,
     clean_credit_card,
     maybe_hash_email,
+    prepare_report,
 )
 
 
@@ -281,3 +286,26 @@ class TestRequest(unittest.TestCase):
         for test in tests:
             got, _ = _clean_email(cast("str", test["input"]))
             self.assertEqual(test["output"], got)
+
+    def test_prepare_report_ip_address_deprecated(self) -> None:
+        report = {"ip_address": "81.2.69.60", "tag": "chargeback"}
+        for validate in (True, False):
+            with (
+                self.subTest(validate=validate),
+                pytest.warns(DeprecationWarning, match="ip_address"),
+            ):
+                self.assertEqual(report, prepare_report(report, validate))
+
+    def test_prepare_report_without_ip_address(self) -> None:
+        report = {"tag": "chargeback", "transaction_id": "txn3134133"}
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            self.assertEqual(report, prepare_report(report, validate=True))
+
+    def test_prepare_report_not_a_dict(self) -> None:
+        for report in (None, 42):
+            with (
+                self.subTest(report=report),
+                self.assertRaises(InvalidRequestError),
+            ):
+                prepare_report(cast("dict[str, Any]", report), validate=True)

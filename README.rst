@@ -91,15 +91,15 @@ Report Transaction web service is called with the ``report()`` method:
 
 .. code-block:: pycon
 
-    >>> client.report({'ip_address': '152.216.7.110', 'tag': 'chargeback'})
-    >>> await async_client.report({'ip_address': '152.216.7.110', 'tag': 'chargeback'})
+    >>> client.report({'transaction_id': 'txn3134133', 'tag': 'chargeback'})
+    >>> await async_client.report({'transaction_id': 'txn3134133', 'tag': 'chargeback'})
 
 The method takes a dictionary representing the report to be sent to the web
 service. The structure of this dictionary should be in `the format specified
 in the REST API documentation
 <https://dev.maxmind.com/minfraud/report-a-transaction/?lang=en>`__. The
-required fields are ``tag`` and one or more of the following: ``ip_address``,
-``maxmind_id``, ``minfraud_id``, ``transaction_id``.
+required fields are ``tag`` and one or more of the following: ``maxmind_id``,
+``minfraud_id``, ``transaction_id``.
 
 Request Validation (for all request methods)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -293,7 +293,6 @@ For synchronous reporting:
     >>>
     >>> with Client(42, 'licensekey') as client:
     >>>     transaction_report = {
-    >>>         'ip_address': '152.216.7.110',
     >>>         'tag': 'chargeback',
     >>>         'minfraud_id': '2c69df73-01c0-45a5-b218-ed85f40b17aa',
     >>>     }
@@ -309,7 +308,6 @@ For asynchronous reporting:
     >>> async def report():
     >>>     async with AsyncClient(42, 'licensekey') as client:
     >>>         transaction_report = {
-    >>>             'ip_address': '152.216.7.110',
     >>>             'tag': 'chargeback',
     >>>             'minfraud_id': '2c69df73-01c0-45a5-b218-ed85f40b17aa',
     >>>         }

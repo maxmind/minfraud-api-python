@@ -10,6 +10,12 @@ History
   ``minfraud.models.ShippingAddress``. The minFraud web service is removing
   the ``shipping_address.is_high_risk`` field from its responses. The
   attribute will be removed in 4.0.0.
+* Deprecated the ``ip_address`` input of the ``report`` method of
+  ``minfraud.Client`` and ``minfraud.AsyncClient``. IP addresses are shared
+  and change, so they link a report to a transaction poorly. Use
+  ``transaction_id``, ``minfraud_id``, or ``maxmind_id`` instead. The method
+  now emits a ``DeprecationWarning`` when the report includes ``ip_address``.
+  The input will be removed in 4.0.0.
 
 3.4.0 (2026-11-18)
 ++++++++++++++++++

@@ -274,6 +274,14 @@ def prepare_report(
 ) -> dict[str, Any]:
     """Validate and prepare minFraud report."""
     cleaned_request = _copy_and_clean(request)
+    if isinstance(cleaned_request, dict) and "ip_address" in cleaned_request:
+        # stacklevel 3 points at the caller for sync calls and a direct await.
+        warnings.warn(
+            "ip_address in a report is deprecated and will be removed in 4.0.0. "
+            "Use transaction_id, minfraud_id, or maxmind_id instead.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
     if validate:
         try:
             validate_report(cleaned_request)
