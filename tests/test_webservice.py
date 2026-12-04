@@ -272,6 +272,18 @@ class BaseTransactionTest(BaseTest):
         )
         self.assertEqual(0.01, model.risk_score)
 
+    def test_last_4_digits_deprecated(self) -> None:
+        with pytest.warns(DeprecationWarning, match="last_4_digits") as record:
+            self.create_success(
+                request={
+                    "device": {"ip_address": "152.216.7.110"},
+                    "credit_card": {"last_4_digits": "1234"},
+                },
+            )
+        # The async warning names asyncio internals, not the caller.
+        if self.client_class is Client:
+            self.assertEqual(__file__, record[0].filename)
+
     def test_200_with_email_hashing(self) -> None:
         uri = f"/minfraud/v2.0/{self.type}"
         self.httpserver.expect_request(
@@ -409,7 +421,7 @@ class TestReportTransaction(BaseTest):
     def test_204_on_request_with_nones(self) -> None:
         self.create_success(
             request={
-                "ip_address": "81.2.69.60",
+                "transaction_id": "txn3134133",
                 "tag": "chargeback",
                 "chargeback_code": None,
                 "maxmind_id": None,
@@ -417,6 +429,15 @@ class TestReportTransaction(BaseTest):
                 "notes": None,
             },
         )
+
+    def test_ip_address_deprecated(self) -> None:
+        with pytest.warns(DeprecationWarning, match="ip_address") as record:
+            self.create_success(
+                request={"ip_address": "81.2.69.60", "tag": "chargeback"},
+            )
+        # The async warning names asyncio internals, not the caller.
+        if self.client_class is Client:
+            self.assertEqual(__file__, record[0].filename)
 
 
 class AsyncBase(unittest.TestCase):

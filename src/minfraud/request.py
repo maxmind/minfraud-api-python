@@ -274,6 +274,14 @@ def prepare_report(
 ) -> dict[str, Any]:
     """Validate and prepare minFraud report."""
     cleaned_request = _copy_and_clean(request)
+    if isinstance(cleaned_request, dict) and "ip_address" in cleaned_request:
+        # stacklevel 3 points at the caller for sync calls and a direct await.
+        warnings.warn(
+            "ip_address in a report is deprecated and will be removed in 4.0.0. "
+            "Use transaction_id, minfraud_id, or maxmind_id instead.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
     if validate:
         try:
             validate_report(cleaned_request)
@@ -300,8 +308,9 @@ def prepare_transaction(
     if hash_email:
         maybe_hash_email(cleaned_request)
 
-    if cleaned_request.get("credit_card", None):
-        clean_credit_card(cleaned_request)
+    credit_card = cleaned_request.get("credit_card")
+    if isinstance(credit_card, dict):
+        clean_credit_card(credit_card)
 
     return cleaned_request
 
@@ -319,10 +328,12 @@ def clean_credit_card(credit_card: dict[str, Any]) -> None:
     """Clean the credit_card input of a transaction request."""
     last4 = credit_card.pop("last_4_digits", None)
     if last4:
+        # stacklevel 5 points at the caller of score, insights, or factors
+        # for sync calls and a direct await.
         warnings.warn(
             "last_4_digits has been deprecated in favor of last_digits",
             DeprecationWarning,
-            stacklevel=2,
+            stacklevel=5,
         )
         credit_card["last_digits"] = last4
 

@@ -401,6 +401,10 @@ class AsyncClient(BaseClient):
         :rtype: None
         :raises: AuthenticationError, InvalidRequestError, HTTPError,
           MinFraudError,
+
+        .. deprecated:: 3.5.0
+            The ``ip_address`` input will be removed in 4.0.0. Use
+            ``transaction_id``, ``minfraud_id``, or ``maxmind_id`` instead.
         """
         prepared_request = prepare_report(report, validate)
         uri = self._report_uri
@@ -665,6 +669,10 @@ class Client(BaseClient):
         :rtype: None
         :raises: AuthenticationError, InvalidRequestError, HTTPError,
           MinFraudError,
+
+        .. deprecated:: 3.5.0
+            The ``ip_address`` input will be removed in 4.0.0. Use
+            ``transaction_id``, ``minfraud_id``, or ``maxmind_id`` instead.
         """
         prepared_request = prepare_report(report, validate)
         uri = self._report_uri

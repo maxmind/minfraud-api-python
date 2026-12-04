@@ -10,6 +10,18 @@ History
   ``minfraud.models.ShippingAddress``. The minFraud web service is removing
   the ``shipping_address.is_high_risk`` field from its responses. The
   attribute will be removed in 4.0.0.
+* Deprecated the ``ip_address`` input of the ``report`` method of
+  ``minfraud.Client`` and ``minfraud.AsyncClient``. IP addresses are shared
+  and change, so they link a report to a transaction poorly. Use
+  ``transaction_id``, ``minfraud_id``, or ``maxmind_id`` instead. The method
+  now emits a ``DeprecationWarning`` when the report includes ``ip_address``.
+  The input will be removed in 4.0.0.
+* Fixed the conversion of the deprecated ``credit_card.last_4_digits`` input
+  to ``last_digits``. Since 2.6.0, the client sent ``last_4_digits`` unchanged
+  and emitted no ``DeprecationWarning``.
+* The ``last_4_digits`` ``DeprecationWarning`` now names the line that calls
+  ``score``, ``insights``, or ``factors``. Before, it named a line in
+  ``minfraud/request.py``, so Python's default warning filter hid it.
 
 3.4.0 (2026-11-18)
 ++++++++++++++++++
