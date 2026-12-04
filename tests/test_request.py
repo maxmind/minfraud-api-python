@@ -237,7 +237,11 @@ class TestRequest(unittest.TestCase):
             with self.subTest(test["name"]):
                 transaction = test["input"]
 
-                clean_credit_card(cast("dict[str, Any]", transaction))
+                if "last_4_digits" in transaction:
+                    with pytest.warns(DeprecationWarning, match="last_4_digits"):
+                        clean_credit_card(cast("dict[str, Any]", transaction))
+                else:
+                    clean_credit_card(cast("dict[str, Any]", transaction))
 
                 self.assertEqual(test["expected"], transaction)
 
