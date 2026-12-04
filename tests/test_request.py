@@ -10,6 +10,7 @@ from minfraud.request import (
     clean_credit_card,
     maybe_hash_email,
     prepare_report,
+    prepare_transaction,
 )
 
 
@@ -239,6 +240,18 @@ class TestRequest(unittest.TestCase):
                 clean_credit_card(cast("dict[str, Any]", transaction))
 
                 self.assertEqual(test["expected"], transaction)
+
+    def test_prepare_transaction_last_4_digits(self) -> None:
+        transaction = {"credit_card": {"last_4_digits": "1234"}}
+        for validate in (True, False):
+            with (
+                self.subTest(validate=validate),
+                pytest.warns(DeprecationWarning, match="last_4_digits"),
+            ):
+                self.assertEqual(
+                    {"credit_card": {"last_digits": "1234"}},
+                    prepare_transaction(transaction, validate, hash_email=False),
+                )
 
     def test_clean_email(self) -> None:
         tests: list[dict[str, str | None]] = [

@@ -308,8 +308,9 @@ def prepare_transaction(
     if hash_email:
         maybe_hash_email(cleaned_request)
 
-    if cleaned_request.get("credit_card", None):
-        clean_credit_card(cleaned_request)
+    credit_card = cleaned_request.get("credit_card")
+    if isinstance(credit_card, dict):
+        clean_credit_card(credit_card)
 
     return cleaned_request
 

@@ -16,6 +16,9 @@ History
   ``transaction_id``, ``minfraud_id``, or ``maxmind_id`` instead. The method
   now emits a ``DeprecationWarning`` when the report includes ``ip_address``.
   The input will be removed in 4.0.0.
+* Fixed the conversion of the deprecated ``credit_card.last_4_digits`` input
+  to ``last_digits``. Since 2.6.0, the client sent ``last_4_digits`` unchanged
+  and emitted no ``DeprecationWarning``.
 
 3.4.0 (2026-11-18)
 ++++++++++++++++++
