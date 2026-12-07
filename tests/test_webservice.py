@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import builtins
+import inspect
 import json
 import os
 import unittest
@@ -283,6 +284,7 @@ class BaseTransactionTest(BaseTest):
         # The async warning names asyncio internals, not the caller.
         if self.client_class is Client:
             self.assertEqual(__file__, record[0].filename)
+            self.assertEqual(_client_call_line(self.create_success), record[0].lineno)
 
     def test_200_with_email_hashing(self) -> None:
         uri = f"/minfraud/v2.0/{self.type}"
@@ -438,6 +440,7 @@ class TestReportTransaction(BaseTest):
         # The async warning names asyncio internals, not the caller.
         if self.client_class is Client:
             self.assertEqual(__file__, record[0].filename)
+            self.assertEqual(_client_call_line(self.create_success), record[0].lineno)
 
 
 class AsyncBase(unittest.TestCase):
@@ -471,3 +474,13 @@ class TestAsyncReportTransaction(AsyncBase, TestReportTransaction):
 
 
 del AsyncBase, BaseTest, BaseTransactionTest
+
+
+def _client_call_line(create_success: Callable[..., object]) -> int:
+    """Return the line in create_success that calls the client method."""
+    lines, start = inspect.getsourcelines(create_success)
+    for offset, line in enumerate(lines):
+        if "getattr(client, self.type)(request)" in line:
+            return start + offset
+    msg = "client call not found in create_success"
+    raise AssertionError(msg)
