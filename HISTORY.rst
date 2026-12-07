@@ -19,7 +19,8 @@ History
 * Fixed the conversion of the deprecated ``credit_card.last_4_digits`` input
   to ``last_digits``. Since 2.6.0, the client sent ``last_4_digits`` unchanged
   and emitted no ``DeprecationWarning``. The warning now names the line that
-  calls ``score``, ``insights``, or ``factors``.
+  calls ``score``, ``insights``, or ``factors``. If a request sets both
+  ``last_digits`` and ``last_4_digits``, the client sends ``last_digits``.
 
 3.4.0 (2026-11-18)
 ++++++++++++++++++

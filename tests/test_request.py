@@ -210,6 +210,14 @@ class TestRequest(unittest.TestCase):
                 },
             },
             {
+                "name": "last_digits is kept when last_4_digits is also set",
+                "input": {
+                    "last_digits": "34",
+                    "last_4_digits": "1234",
+                },
+                "expected": {"last_digits": "34"},
+            },
+            {
                 "name": "6 digit iin, 4 digit last_digits",
                 "input": {
                     "issuer_id_number": "123456",

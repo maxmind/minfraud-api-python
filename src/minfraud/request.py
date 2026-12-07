@@ -335,7 +335,7 @@ def clean_credit_card(credit_card: dict[str, Any]) -> None:
             DeprecationWarning,
             stacklevel=5,
         )
-        credit_card["last_digits"] = last4
+        credit_card.setdefault("last_digits", last4)
 
 
 def maybe_hash_email(transaction: dict[str, Any]) -> None:
