@@ -89,8 +89,8 @@ class ValidationBase(unittest.TestCase):
             self.check_invalid_transaction({obj: {key: bad}})
 
     def setup_report(self, report: dict[str, Any]) -> None:
-        if "ip_address" not in report:
-            report["ip_address"] = "1.2.3.4"
+        if "transaction_id" not in report:
+            report["transaction_id"] = "abc123"
 
         if "tag" not in report:
             report["tag"] = "chargeback"

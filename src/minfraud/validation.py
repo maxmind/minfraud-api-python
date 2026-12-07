@@ -473,13 +473,14 @@ _validate_report_schema = Schema(
 
 
 def _validate_at_least_one_identifier_field(report: dict) -> bool:
+    # The message omits ip_address because it is deprecated.
     optional_fields = ["ip_address", "maxmind_id", "minfraud_id", "transaction_id"]
     if not any(field in report for field in optional_fields):
         # We return MultipleInvalid instead of ValueError to be consistent with what
         # voluptuous returns.
         msg = (
             "The report must contain at least one of the following fields: "
-            "'ip_address', 'maxmind_id', 'minfraud_id', 'transaction_id'."
+            "'maxmind_id', 'minfraud_id', 'transaction_id'."
         )
         raise MultipleInvalid(
             [
