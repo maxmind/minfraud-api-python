@@ -210,6 +210,11 @@ class TestRequest(unittest.TestCase):
                 },
             },
             {
+                "name": "empty last_4_digits is cleaned to last_digits",
+                "input": {"last_4_digits": ""},
+                "expected": {"last_digits": ""},
+            },
+            {
                 "name": "last_digits is kept when last_4_digits is also set",
                 "input": {
                     "last_digits": "34",

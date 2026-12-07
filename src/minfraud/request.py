@@ -327,7 +327,7 @@ def _copy_and_clean(data: Any) -> Any:  # noqa: ANN401
 def clean_credit_card(credit_card: dict[str, Any]) -> None:
     """Clean the credit_card input of a transaction request."""
     last4 = credit_card.pop("last_4_digits", None)
-    if last4:
+    if last4 is not None:
         # stacklevel 5 points at the caller of score, insights, or factors
         # for sync calls and a direct await.
         warnings.warn(
